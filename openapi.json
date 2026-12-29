@@ -1,0 +1,144 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "ApeWisdom discussion rankings",
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "https://apewisdom.io/api/v1.0"
+    }
+  ],
+  "paths": {
+    "/filter/{filter}": {
+      "get": {
+        "operationId": "GetRankings",
+        "parameters": [
+          {
+            "name": "filter",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ranked tickers by discussion volume",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RankingPage"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/filter/{filter}/page/{pageNbr}": {
+      "get": {
+        "operationId": "GetRankingsPage",
+        "parameters": [
+          {
+            "name": "filter",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pageNbr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ranked tickers by discussion volume",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RankingPage"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "RankingPage": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "pages": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "current_page": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Ranking"
+            }
+          }
+        }
+      },
+      "Ranking": {
+        "type": "object",
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "ticker": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "mentions": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "upvotes": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "rank_24h_ago": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "mentions_24h_ago": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        }
+      }
+    }
+  }
+}
